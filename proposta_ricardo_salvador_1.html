@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ricardo Salvador – Video Maker Profissional</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:   #0a0a0a;
+    --dark:    #111111;
+    --dark2:   #1a1a1a;
+    --gold:    #F5A623;
+    --gold2:   #E8931A;
+    --gold3:   #FFD080;
+    --white:   #FFFFFF;
+    --offwhite:#F9F5EE;
+    --gray:    #888888;
+    --lgray:   #444444;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .2s, height .2s, opacity .2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1.5px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .18s ease, width .3s, height .3s, opacity .3s;
+    opacity: .5;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none; z-index: 1000; opacity: .4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none; font-size: .8rem; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gray); transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black) !important;
+    padding: .45rem 1.2rem; font-weight: 700 !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--gold2) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 3rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, #1a0e00 0%, transparent 70%);
+  }
+  .hero-dots {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 40%;
+    background-image: radial-gradient(circle, #2a1800 1px, transparent 1px);
+    background-size: 32px 32px; opacity: .6;
+  }
+  .hero-diagonal {
+    position: absolute; right: -5%; top: -20%; bottom: -20%;
+    width: 38%; background: linear-gradient(135deg, #1a0e00 0%, #0d0800 100%);
+    transform: skewX(-6deg); transform-origin: top right;
+  }
+  .hero-mono {
+    position: absolute; right: 3%; top: 50%; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(14rem, 22vw, 22rem);
+    color: #1a0e00; line-height: .85; pointer-events: none; user-select: none;
+    letter-spacing: -.02em;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--gold); color: var(--black);
+    font-size: .72rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; padding: .35rem .9rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: .9; letter-spacing: .02em;
+  }
+  .hero-name span { color: var(--gold); display: block; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gray); font-weight: 300;
+    margin: 1.4rem 0 2.2rem; font-style: italic; max-width: 420px;
+  }
+  .tags { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+  .tag {
+    border: 1px solid #333; font-size: .72rem; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: .3rem .8rem; color: var(--gold3);
+    transition: border-color .25s, background .25s;
+  }
+  .tag:hover { border-color: var(--gold); background: #1a0e00; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    font-size: .85rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: .9rem 2rem;
+    text-decoration: none; border-radius: 2px;
+    transition: background .25s, transform .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid #444; color: var(--white);
+    font-size: .85rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; padding: .9rem 2rem;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color .25s, transform .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-phone {
+    position: absolute; bottom: 2.8rem; left: 3rem;
+    font-size: .78rem; color: var(--gray); letter-spacing: .12em;
+  }
+  .hero-phone strong { color: var(--gold); }
+  .scroll-hint {
+    position: absolute; bottom: 2.8rem; right: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: #444;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 40%{opacity:1;transform:scaleY(1)} 80%{opacity:0} }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 3rem; }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+    color: var(--gold); letter-spacing: .1em;
+  }
+  .section-line { flex: 1; max-width: 80px; height: 1px; background: var(--gold); }
+  .section-label {
+    font-size: .72rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gray);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: .95; letter-spacing: .03em;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--gold); font-style: normal; }
+  .section-sub { color: var(--gray); font-weight: 300; max-width: 540px; line-height: 1.7; }
+
+  /* ── BRIEFING ── */
+  #briefing { background: var(--dark); }
+  .briefing-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem; margin-top: 3.5rem;
+  }
+  .brief-card {
+    background: var(--dark2); border: 1px solid #222;
+    padding: 1.5rem; position: relative; overflow: hidden;
+    transition: border-color .3s, transform .3s;
+  }
+  .brief-card::before {
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+    background: var(--gold); transform: scaleY(0); transform-origin: bottom;
+    transition: transform .35s ease;
+  }
+  .brief-card:hover { border-color: #444; transform: translateY(-4px); }
+  .brief-card:hover::before { transform: scaleY(1); }
+  .brief-label {
+    font-size: .65rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+  }
+  .brief-val { font-size: 1.05rem; color: #ccc; font-weight: 300; line-height: 1.5; }
+
+  /* ── EQUIPAMENTOS ── */
+  #equipamentos { background: var(--black); }
+  .equip-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem; margin-top: 3.5rem;
+  }
+  .equip-card {
+    background: var(--dark2); border: 1px solid #1e1e1e;
+    padding: 1.8rem; position: relative;
+    transition: transform .3s, border-color .3s;
+  }
+  .equip-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .equip-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .equip-icon { font-size: 2rem; }
+  .equip-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    letter-spacing: .06em; color: var(--white); line-height: 1.1;
+  }
+  .equip-spec { font-size: .72rem; color: var(--gold3); letter-spacing: .08em; margin-top: .2rem; }
+  .equip-divider { height: 1px; background: #222; margin: 1rem 0; }
+  .equip-desc { font-size: .9rem; color: var(--gray); font-weight: 300; line-height: 1.65; }
+
+  /* ── PRICING TABLES ── */
+  .pricing-section { background: var(--dark); }
+  .pricing-section:nth-child(odd) { background: var(--black); }
+  .price-table {
+    width: 100%; border-collapse: collapse; margin-top: 2.8rem;
+    font-size: .92rem;
+  }
+  .price-table thead tr {
+    background: var(--dark2); border-bottom: 2px solid var(--gold);
+  }
+  .price-table thead th {
+    padding: .9rem 1.2rem; text-align: left;
+    font-size: .7rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .price-table thead th:last-child { text-align: right; }
+  .price-table tbody tr {
+    border-bottom: 1px solid #1e1e1e;
+    transition: background .2s;
+  }
+  .price-table tbody tr:nth-child(even) { background: #0d0d0d; }
+  .price-table tbody tr:hover { background: #1a0e00; }
+  .price-table td { padding: 1rem 1.2rem; color: #ccc; vertical-align: middle; }
+  .price-table td:last-child { text-align: right; font-weight: 700; color: var(--white); }
+  .price-table .unit { font-size: .78rem; color: var(--gray); }
+  .price-val { font-size: 1rem; font-weight: 700; color: var(--gold); }
+
+  /* ── PACOTES REDES SOCIAIS ── */
+  #redes { background: var(--dark); }
+  .packs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem; margin-top: 3.5rem;
+  }
+  .pack-card {
+    background: var(--dark2); border: 1px solid #222;
+    padding: 2.2rem 1.8rem; text-align: center; position: relative;
+    transition: transform .3s, border-color .3s;
+  }
+  .pack-card:hover { transform: translateY(-6px); }
+  .pack-card.featured {
+    background: var(--gold); border-color: var(--gold);
+    transform: scale(1.04);
+  }
+  .pack-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+  .pack-popular {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--dark2); color: var(--gold);
+    font-size: .62rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; padding: .28rem 1rem; white-space: nowrap;
+    border: 1px solid var(--gold); border-top: none;
+  }
+  .pack-name {
+    font-size: .7rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; margin-bottom: 1.2rem;
+    color: var(--gray);
+  }
+  .pack-card.featured .pack-name { color: rgba(0,0,0,.55); }
+  .pack-qty {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; letter-spacing: .04em; line-height: 1;
+    color: var(--white); margin-bottom: .2rem;
+  }
+  .pack-card.featured .pack-qty { color: var(--black); }
+  .pack-freq { font-size: .82rem; color: var(--gray); margin-bottom: 1.4rem; }
+  .pack-card.featured .pack-freq { color: rgba(0,0,0,.5); }
+  .pack-divider { height: 1px; background: #333; margin: 0 auto 1.4rem; width: 50%; }
+  .pack-card.featured .pack-divider { background: rgba(0,0,0,.2); }
+  .pack-price {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem;
+    letter-spacing: .04em; color: var(--gold);
+  }
+  .pack-card.featured .pack-price { color: var(--black); }
+  .pack-sub { font-size: .8rem; color: var(--gray); margin-top: .4rem; font-style: italic; }
+  .pack-card.featured .pack-sub { color: rgba(0,0,0,.5); }
+
+  /* ── CONDIÇÕES ── */
+  #condicoes { background: var(--black); }
+  .cond-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem; margin-top: 3.5rem;
+  }
+  .cond-card {
+    background: var(--dark2); border-left: 3px solid var(--gold);
+    padding: 1.4rem 1.6rem;
+    transition: transform .25s;
+  }
+  .cond-card:hover { transform: translateX(5px); }
+  .cond-icon { font-size: 1.5rem; margin-bottom: .7rem; }
+  .cond-label {
+    font-size: .68rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: .5rem;
+  }
+  .cond-text { font-size: .9rem; color: #bbb; font-weight: 300; line-height: 1.65; }
+
+  /* ── RESUMO / CTA ── */
+  #contato {
+    background: var(--dark);
+    text-align: center; padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  #contato::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, #1a0e00 0%, transparent 70%);
+  }
+  .cta-mono {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', sans-serif; font-size: 22rem; color: #0d0800;
+    pointer-events: none; user-select: none; letter-spacing: -.02em; line-height: 1;
+    white-space: nowrap;
+  }
+  .cta-content { position: relative; z-index: 2; }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem); line-height: .9; letter-spacing: .03em;
+    margin-bottom: 1.2rem;
+  }
+  .cta-title em { color: var(--gold); font-style: normal; display: block; }
+  .cta-sub { font-size: 1rem; color: var(--gray); max-width: 480px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.7; }
+  .cta-phone {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    color: var(--white); letter-spacing: .08em; margin-bottom: .5rem;
+  }
+  .cta-phone a { color: inherit; text-decoration: none; transition: color .25s; }
+  .cta-phone a:hover { color: var(--gold); }
+  .cta-equip { font-size: .78rem; color: #444; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606; border-top: 1px solid #1a1a1a;
+    padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem; color: var(--gray);
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.4rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.4rem; }
+    .hero { padding: 0 1.4rem; min-height: 100svh; }
+    .packs-grid { grid-template-columns: 1fr; }
+    .pack-card.featured { transform: scale(1); }
+    .pack-card.featured:hover { transform: translateY(-6px); }
+    .hero-mono { font-size: 50vw; right: -5%; }
+    footer { flex-direction: column; gap: .8rem; text-align: center; }
+    .hero-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ricardo Salvador</div>
+  <div class="nav-links">
+    <a href="#briefing">Projeto</a>
+    <a href="#equipamentos">Equipamentos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#redes">Pacotes</a>
+    <a href="#condicoes">Condições</a>
+    <a href="#contato" class="nav-cta">Falar agora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-mono">RS</div>
+
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Proposta Comercial</div>
+    <h1 class="hero-name">
+      Ricardo<span>Salvador</span>
+    </h1>
+    <p class="hero-sub">Video Maker Profissional — imagens que contam histórias, resultados que ficam.</p>
+    <div class="tags">
+      <span class="tag">Sony ZV-E10</span>
+      <span class="tag">Gimbal 3 Eixos</span>
+      <span class="tag">Lapela Sem Fio</span>
+      <span class="tag">Drone 4K</span>
+      <span class="tag">Edição Pro</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#servicos" class="btn-primary">Ver Serviços & Valores</a>
+      <a href="#contato" class="btn-outline">Entrar em Contato</a>
+    </div>
+  </div>
+
+  <div class="hero-phone"><strong>(11) 96952-6117</strong> — disponível via WhatsApp</div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- BRIEFING -->
+<section id="briefing">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">01</span>
+    <span class="section-line"></span>
+    <span class="section-label">Briefing</span>
+  </div>
+  <h2 class="section-title reveal">Entendendo o <em>Projeto</em></h2>
+  <p class="section-sub reveal">Cada projeto começa com uma escuta. Preencha com o cliente antes de iniciar.</p>
+
+  <div class="briefing-grid">
+    <div class="brief-card reveal">
+      <div class="brief-label">Cliente</div>
+      <div class="brief-val">[Nome do contratante]</div>
+    </div>
+    <div class="brief-card reveal">
+      <div class="brief-label">Empresa / Marca</div>
+      <div class="brief-val">[Nome da empresa]</div>
+    </div>
+    <div class="brief-card reveal">
+      <div class="brief-label">Tipo de Projeto</div>
+      <div class="brief-val">Evento · Corporativo · Redes Sociais</div>
+    </div>
+    <div class="brief-card reveal">
+      <div class="brief-label">Objetivo do Vídeo</div>
+      <div class="brief-val">Divulgação · Institucional · Cobertura</div>
+    </div>
+    <div class="brief-card reveal">
+      <div class="brief-label">Referência de Estilo</div>
+      <div class="brief-val">[Link ou descrição da referência]</div>
+    </div>
+    <div class="brief-card reveal">
+      <div class="brief-label">Local · Data · Hora</div>
+      <div class="brief-val">[Local da gravação · dd/mm/aaaa · HH:MM]</div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPAMENTOS -->
+<section id="equipamentos">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">02</span>
+    <span class="section-line"></span>
+    <span class="section-label">Arsenal</span>
+  </div>
+  <h2 class="section-title reveal">Equipamentos <em>Inclusos</em></h2>
+  <p class="section-sub reveal">Todo o equipamento necessário para um resultado cinematográfico.</p>
+
+  <div class="equip-grid">
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">🎥</div>
+        <div>
+          <div class="equip-name">Sony ZV-E10</div>
+          <div class="equip-spec">4K 30fps · 1080p 120fps · APS-C</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Sensor profissional com bokeh natural e dynamic range cinematográfico. Ideal para eventos, entrevistas e conteúdo de marca.</div>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">🎬</div>
+        <div>
+          <div class="equip-name">Gimbal 3 Eixos</div>
+          <div class="equip-spec">Estabilização eletrônica</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Movimentos fluidos e dinâmicos. Tracking, pan suave e timelapse motorizado para tomadas que impressionam.</div>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">🎙</div>
+        <div>
+          <div class="equip-name">Lapela Sem Fio</div>
+          <div class="equip-spec">Alta fidelidade · Captação direcional</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Voz cristalina em qualquer ambiente. Perfeito para entrevistas corporativas, eventos e gravações ao ar livre.</div>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">🚁</div>
+        <div>
+          <div class="equip-name">Drone 4K</div>
+          <div class="equip-spec">Imagens aéreas · Voo estável</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Perspectiva única para eventos externos, arquitetura e storytelling. Tomadas aéreas que elevam o nível do projeto.</div>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">💡</div>
+        <div>
+          <div class="equip-name">Iluminação LED</div>
+          <div class="equip-spec">5600K · Bi-Color portátil</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Controle total da luz em qualquer ambiente. Gravações noturnas, estúdio improvisado ou compensação de ambiente.</div>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-top">
+        <div class="equip-icon">🖥</div>
+        <div>
+          <div class="equip-name">Edição Profissional</div>
+          <div class="equip-spec">Premiere · DaVinci Resolve</div>
+        </div>
+      </div>
+      <div class="equip-divider"></div>
+      <div class="equip-desc">Color grading cinematográfico, motion graphics, trilha licenciada e legendagem. Entrega em MP4 otimizado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS / TABELAS -->
+<section id="servicos" class="pricing-section">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">03</span>
+    <span class="section-line"></span>
+    <span class="section-label">Serviços</span>
+  </div>
+  <h2 class="section-title reveal">Diárias de <em>Filmagem</em></h2>
+
+  <table class="price-table reveal">
+    <thead>
+      <tr>
+        <th>Serviço</th>
+        <th>Unidade</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Diária completa (8h) — 1 operador + equipamento completo<br><span class="unit">Inclui câmera, gimbal, lapela e iluminação</span></td><td class="unit">dia</td><td><span class="price-val">R$ 1.200</span></td></tr>
+      <tr><td>Diária completa (8h) — 2 operadores (câmera + drone)<br><span class="unit">Cobertura dupla para eventos maiores</span></td><td class="unit">dia</td><td><span class="price-val">R$ 2.000</span></td></tr>
+      <tr><td>Meia diária (4h) — 1 operador</td><td class="unit">dia</td><td><span class="price-val">R$ 700</span></td></tr>
+      <tr><td>Hora adicional após encerramento da diária</td><td class="unit">hora</td><td><span class="price-val">R$ 180</span></td></tr>
+      <tr><td>Taxa de deslocamento (acima de 30 km do centro SP)</td><td class="unit">km</td><td><span class="price-val">R$ 2,50</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="pricing-section" style="background:var(--black)">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">04</span>
+    <span class="section-line"></span>
+    <span class="section-label">Eventos</span>
+  </div>
+  <h2 class="section-title reveal">Casamentos · Festas · <em>Formaturas</em></h2>
+
+  <table class="price-table reveal">
+    <thead>
+      <tr><th>Serviço</th><th>Formato</th><th>Investimento</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cobertura de evento até 4h — casamento / festa</td><td class="unit">evento</td><td><span class="price-val">R$ 2.500</span></td></tr>
+      <tr><td>Cobertura de evento até 8h — formatura / corporativo</td><td class="unit">evento</td><td><span class="price-val">R$ 4.000</span></td></tr>
+      <tr><td>Teaser do evento — 1 a 2 min (entrega em 7 dias)</td><td class="unit">vídeo</td><td><span class="price-val">R$ 800</span></td></tr>
+      <tr><td>Filme completo — 5 a 15 min (entrega em 30 dias)</td><td class="unit">vídeo</td><td><span class="price-val">R$ 1.500</span></td></tr>
+      <tr><td>Drone adicional no evento</td><td class="unit">diária</td><td><span class="price-val">R$ 600</span></td></tr>
+      <tr><td>Captação de áudio / lapela adicional</td><td class="unit">diária</td><td><span class="price-val">R$ 250</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="pricing-section">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">05</span>
+    <span class="section-line"></span>
+    <span class="section-label">Corporativo</span>
+  </div>
+  <h2 class="section-title reveal">Vídeos para <em>Empresas</em></h2>
+
+  <table class="price-table reveal">
+    <thead>
+      <tr><th>Entregável</th><th>Unidade</th><th>Investimento</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Vídeo institucional — roteiro + gravação + edição (até 3 min)</td><td class="unit">projeto</td><td><span class="price-val">R$ 5.500</span></td></tr>
+      <tr><td>Vídeo de produto ou serviço (até 2 min)</td><td class="unit">projeto</td><td><span class="price-val">R$ 3.000</span></td></tr>
+      <tr><td>Entrevista corporativa editada — 1 entrevistado (até 10 min)</td><td class="unit">vídeo</td><td><span class="price-val">R$ 1.800</span></td></tr>
+      <tr><td>Motion graphics — vinheta de abertura e fechamento</td><td class="unit">vb</td><td><span class="price-val">R$ 900</span></td></tr>
+      <tr><td>Legenda / closed caption no vídeo</td><td class="unit">vídeo</td><td><span class="price-val">R$ 300</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- REDES SOCIAIS / PACOTES -->
+<section id="redes">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">06</span>
+    <span class="section-line"></span>
+    <span class="section-label">Pacotes Mensais</span>
+  </div>
+  <h2 class="section-title reveal">Reels · TikTok · <em>YouTube</em></h2>
+  <p class="section-sub reveal">Presença digital consistente com vídeos que geram resultado.</p>
+
+  <div class="packs-grid reveal">
+    <div class="pack-card">
+      <div class="pack-name">Starter</div>
+      <div class="pack-qty">4</div>
+      <div class="pack-freq">vídeos por mês</div>
+      <div class="pack-divider"></div>
+      <div class="pack-price">R$ 1.500</div>
+      <div class="pack-sub">Ideal para começar</div>
+    </div>
+    <div class="pack-card featured">
+      <div class="pack-popular">Mais Popular</div>
+      <div class="pack-name">Growth</div>
+      <div class="pack-qty">8</div>
+      <div class="pack-freq">vídeos por mês</div>
+      <div class="pack-divider"></div>
+      <div class="pack-price">R$ 2.600</div>
+      <div class="pack-sub">Mais presença digital</div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-name">Premium</div>
+      <div class="pack-qty">12</div>
+      <div class="pack-freq">vídeos por mês</div>
+      <div class="pack-divider"></div>
+      <div class="pack-price">R$ 3.400</div>
+      <div class="pack-sub">Publicação diária</div>
+    </div>
+  </div>
+
+  <table class="price-table reveal" style="margin-top:3rem">
+    <thead><tr><th>Avulsos</th><th>Formato</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Reels / TikTok avulso — até 60s (gravação + edição + legenda)</td><td class="unit">vídeo</td><td><span class="price-val">R$ 450</span></td></tr>
+      <tr><td>Vídeo para YouTube — até 10 min editado</td><td class="unit">vídeo</td><td><span class="price-val">R$ 1.200</span></td></tr>
+      <tr><td>Story animado / carrossel em vídeo</td><td class="unit">unidade</td><td><span class="price-val">R$ 280</span></td></tr>
+      <tr><td>Thumbnail personalizada</td><td class="unit">unidade</td><td><span class="price-val">R$ 120</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CONDIÇÕES -->
+<section id="condicoes">
+  <div class="section-eyebrow reveal">
+    <span class="section-num">07</span>
+    <span class="section-line"></span>
+    <span class="section-label">Condições</span>
+  </div>
+  <h2 class="section-title reveal">Condições <em>Comerciais</em></h2>
+
+  <div class="cond-grid">
+    <div class="cond-card reveal">
+      <div class="cond-icon">💳</div>
+      <div class="cond-label">Pagamento</div>
+      <div class="cond-text">50% na assinatura do contrato · 50% na entrega final dos arquivos</div>
+    </div>
+    <div class="cond-card reveal">
+      <div class="cond-icon">🔁</div>
+      <div class="cond-label">Revisões</div>
+      <div class="cond-text">Até 2 revisões incluídas por vídeo · Revisões adicionais: R$ 150,00/hora</div>
+    </div>
+    <div class="cond-card reveal">
+      <div class="cond-icon">📦</div>
+      <div class="cond-label">Entrega</div>
+      <div class="cond-text">Arquivos em formato MP4 via Google Drive ou WeTransfer</div>
+    </div>
+    <div class="cond-card reveal">
+      <div class="cond-icon">©</div>
+      <div class="cond-label">Direitos</div>
+      <div class="cond-text">Cessão total de direitos de imagem e uso comercial inclusa na proposta</div>
+    </div>
+    <div class="cond-card reveal">
+      <div class="cond-icon">❌</div>
+      <div class="cond-label">Cancelamento</div>
+      <div class="cond-text">Cancelamento com menos de 48h: multa de 30% do valor contratado</div>
+    </div>
+    <div class="cond-card reveal">
+      <div class="cond-icon">📅</div>
+      <div class="cond-label">Validade</div>
+      <div class="cond-text">Esta proposta é válida por 15 dias a partir da data de emissão</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTATO -->
+<section id="contato">
+  <div class="cta-mono">RS</div>
+  <div class="cta-content reveal">
+    <div class="cta-title">
+      Vamos criar algo<em>incrível juntos.</em>
+    </div>
+    <p class="cta-sub">Pronto para começar? Entre em contato agora e garanta sua data. Atendimento via WhatsApp.</p>
+    <div class="cta-phone">
+      <a href="https://wa.me/5511969526117?text=Ol%C3%A1%20Ricardo%2C%20vi%20sua%20proposta%20e%20quero%20conversar%20sobre%20um%20projeto!" target="_blank">
+        📲 (11) 96952-6117
+      </a>
+    </div>
+    <div class="cta-equip">Sony ZV-E10 · Gimbal · Lapela · Drone · Edição Pro</div>
+    <br><br>
+    <a href="https://wa.me/5511969526117?text=Ol%C3%A1%20Ricardo%2C%20vi%20sua%20proposta%20e%20quero%20conversar%20sobre%20um%20projeto!" target="_blank" class="btn-primary" style="font-size:1rem;padding:1rem 3rem">
+      💬 Falar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <strong>Ricardo Salvador</strong> — Video Maker Profissional</div>
+  <div>Sony ZV-E10 · Gimbal · Lapela · Drone · São Paulo, SP</div>
+  <div><strong>(11) 96952-6117</strong></div>
+</footer>
+
+<script>
+  // ── Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    }, 80);
+  });
+  document.querySelectorAll('a,button,.btn-primary,.btn-outline,.pack-card,.equip-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform='translate(-50%,-50%) scale(2.5)'; ring.style.opacity='0'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform='translate(-50%,-50%) scale(1)';   ring.style.opacity='.5'; });
+  });
+
+  // ── Scroll reveal ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── Nav scroll style ──
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60
+        ? 'rgba(10,10,10,0.97)'
+        : 'linear-gradient(to bottom, rgba(10,10,10,.95), transparent)';
+  });
+</script>
+</body>
+</html>
